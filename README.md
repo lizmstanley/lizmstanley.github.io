@@ -32,6 +32,10 @@ A post with `draft: true` shows up under `npm run dev` only. Remove the line, or
 
 Every push to `main` builds and deploys through `.github/workflows/deploy.yml`.
 
+## Analytics
+
+Google Analytics 4 runs on every page of the deployed site. The measurement ID is `GA_MEASUREMENT_ID` in `src/consts.ts`; `npm run dev` loads no tag.
+
 ## Custom domain
 
 The domain is set under the repo's **Settings > Pages**, not with a `CNAME` file, because the site deploys through Actions. `site` in `astro.config.mjs` must match it. DNS for `lizstanley.com` is at Verve Hosting: four A records for GitHub Pages on the bare domain, and `www` as a CNAME to `lizmstanley.github.io`. Mail uses `mail.lizstanley.com`, which stays on Verve.
