@@ -37,7 +37,7 @@ So now inputs are tested by species group (waterfowl, gulls, ground feeders, and
 
 **Cold sends the gulls away.** The median gull total is 405 on the mildest third of counts, 21 on the middle third, and 6 on the coldest. When the water freezes up, water birds either crowd onto the last open water or leave. For gulls, the answer is leave. Freezing degree-days before the count carry most of it. Waterfowl numbers, on the other hand, don't follow the local weather. Snow depth up north does a little better for them.
 
-**Weather barely changes which species get found.** For found or not found, weather passed for no species group. Most of what the forecast knows comes from turnout, the long-term trend, and each species' recent history.
+**Weather barely changes which species get found.** For found or not found, weather passed for no species group. Turnout matters much more (more on that below).
 
 **Open lakes might keep ground feeders around.** In the 8 counts where some metro lakes were still open, we found about 2 more ground-feeding species than when everything was frozen, with more lingering blackbirds and sparrows, and about twice the juncos. That held after accounting for the cold. But 8 counts is not much, so it's a lead to keep checking.
 
@@ -45,13 +45,15 @@ So now inputs are tested by species group (waterfowl, gulls, ground feeders, and
 
 The how-many predictions do better: they beat the species' own 10-count average for 71 of 80 species, and the 80% range held the real number in 77% of held-out years. A bit short of 80, and the method document says so.
 
-## Writing it for counters
+## Turnout matters
 
-The first version of the page read like a statistics report, with "model" and "beats chance" all over it. Nobody coming to a bird count site knows what a model is, and they shouldn't have to. So the page now says things like "likely," "possible," and "too few past counts for a number," and links to the [full method](https://github.com/lizmstanley/cbc-forecast/blob/main/docs/method.md) for anyone who wants it.
+How many counters show up turns out to be one of the biggest drivers of what the count finds, more than the weather. Most of what the forecast knows comes from turnout, the long-term trend, and each species' recent history.
 
-It also says outright when there's no snow on the ground. Right now there isn't any, and the forecast only calls for about an inch by count day.
+We have 75 to 80 registered counters and companions this year, more than any past count (the most was 72), so the forecast uses 78. Past counts averaged 44. At 78 counters, the expected total is about 4 species higher than at an average turnout, and going by past counts, every 10 more counters find about 1 more species and close to 3,000 more birds.
 
-And it accounts for turnout. We have 75 to 80 registered counters and companions this year, more than any past count (the most was 72), so the forecast uses 78. Going by past counts, 10 more counters find about 1 more species.
+## On the page
+
+The forecast page explains the results in non-technical terms, and links to the [full method](https://github.com/lizmstanley/cbc-forecast/blob/main/docs/method.md) for anyone who wants the details. It also says outright when there's no snow on the ground. Right now there isn't any, and the forecast only calls for about an inch by count day.
 
 ## This year's forecast
 
