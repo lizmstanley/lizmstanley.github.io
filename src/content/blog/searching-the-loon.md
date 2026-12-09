@@ -15,6 +15,8 @@ I'm a life member of the MOU, and this year I started serving as an alternate on
 
 So I'm building [loon-graphrag](https://github.com/lizmstanley/loon-graphrag): full text search over the whole archive, with every result cited to volume and page, plus a knowledge graph of species, names, counties, and articles.
 
+In case anyone wonders where the data comes from: all of it is public on the [MOU website](https://moumn.org/loon/). That includes the journal PDFs and the species index.
+
 ## How the existing index works
 
 Before building anything, I wanted to know what the species index actually is. It has two parts.
@@ -48,7 +50,7 @@ Volume number is the year minus 1928. Since every citation needs volume and prin
 
 ## The design
 
-The pipeline has three parts.
+I've worked with Elasticsearch, OpenSearch, and Neo4j professionally, so I leaned on that experience for both the search and the graph sides of this. The pipeline has three parts.
 
 1. **Extraction.** [Docling](https://github.com/docling-project/docling) handles layout: reading order across columns, tables kept as tables, running headers stripped. Each issue becomes a set of chunks, and each chunk carries journal, year, volume, issue, and printed page. A chunk never crosses a page boundary, so every citation points at exactly one page.
 2. **Search.** [OpenSearch](https://opensearch.org/) does both keyword (BM25) and vector search in one index, and merges the two result lists with reciprocal rank fusion. Keyword search catches exact names, like a county or an observer's initials. Vector search catches the idea behind a query when the words don't match. Fuzzy matching absorbs OCR errors like "tho".
@@ -132,6 +134,40 @@ The full run sent 1,233 articles and cost $0.66, or about 4 cents per year of th
 ## The graph
 
 The graph is loaded now, from the species index and the checklists: 17,020 pages, 3,672 articles, 375 issues, 87 counties, and 2,487 bird names pointing at 2,304 species. A full load takes about 44 seconds, and it can be dropped and rebuilt any time, which makes it easy to change my mind about the model.
+
+Here's the shape of it for one article. Things are nodes, and the arrows are how they relate. The county link comes from the extracted text, so it shows up once the text is loaded:
+
+<figure>
+<svg viewBox="0 0 760 460" role="img" aria-labelledby="graph-title" style="width: 100%; min-width: 560px; height: auto; font-family: inherit; font-size: 16px">
+<title id="graph-title">Example graph: an article about Lesser Black-backed Gull, on page 240 of the 1984 No. 4 issue, in St. Louis County, and the gull in the gull family</title>
+<defs><marker id="graph-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--ink-faint)"/></marker></defs>
+<line x1="353" y1="124" x2="175" y2="217" style="stroke: var(--ink-faint); stroke-width: 2" marker-end="url(#graph-arrow)"/>
+<line x1="150" y1="256" x2="150" y2="352" style="stroke: var(--ink-faint); stroke-width: 2" marker-end="url(#graph-arrow)"/>
+<line x1="380" y1="140" x2="380" y2="258" style="stroke: var(--ink-faint); stroke-width: 2" marker-end="url(#graph-arrow)"/>
+<line x1="420" y1="300" x2="592" y2="300" style="stroke: var(--ink-faint); stroke-width: 2" marker-end="url(#graph-arrow)"/>
+<line x1="410" y1="110" x2="592" y2="110" style="stroke: var(--ink-faint); stroke-width: 2" marker-end="url(#graph-arrow)"/>
+<text x="250" y="155" text-anchor="middle" style="fill: var(--ink-soft)">on page</text>
+<text x="164" y="310" text-anchor="start" style="fill: var(--ink-soft)">in issue</text>
+<text x="392" y="205" text-anchor="start" style="fill: var(--ink-soft)">about</text>
+<text x="506" y="288" text-anchor="middle" style="fill: var(--ink-soft)">in family</text>
+<text x="501" y="98" text-anchor="middle" style="fill: var(--ink-soft)">in county</text>
+<circle cx="380" cy="110" r="30" style="fill: var(--spruce); stroke: var(--spruce); stroke-width: 2"/>
+<circle cx="150" cy="230" r="26" style="fill: var(--spruce-soft); stroke: var(--spruce); stroke-width: 2"/>
+<circle cx="150" cy="380" r="26" style="fill: var(--spruce-soft); stroke: var(--spruce); stroke-width: 2"/>
+<circle cx="380" cy="300" r="40" style="fill: var(--cardinal); stroke: var(--cardinal); stroke-width: 2"/>
+<circle cx="620" cy="300" r="26" style="fill: var(--cardinal-soft); stroke: var(--cardinal); stroke-width: 2"/>
+<circle cx="620" cy="110" r="26" style="fill: var(--cardinal-soft); stroke: var(--cardinal); stroke-width: 2"/>
+<text x="380" y="40" text-anchor="middle" style="fill: var(--ink)">Article: “Minnesota’s First</text>
+<text x="380" y="62" text-anchor="middle" style="fill: var(--ink)">Lesser Black-backed Gull”</text>
+<text x="150" y="190" text-anchor="middle" style="fill: var(--ink)">Page 240</text>
+<text x="150" y="428" text-anchor="middle" style="fill: var(--ink)"><tspan style="font-style: italic">The Loon</tspan> 1984, No. 4</text>
+<text x="380" y="366" text-anchor="middle" style="fill: var(--cardinal); font-weight: 700">Lesser Black-backed Gull</text>
+<text x="620" y="352" text-anchor="middle" style="fill: var(--ink)">Gull family</text>
+<text x="620" y="374" text-anchor="middle" style="fill: var(--ink); font-style: italic">Laridae</text>
+<text x="620" y="166" text-anchor="middle" style="fill: var(--ink)">St. Louis County</text>
+</svg>
+<figcaption>One article as a graph: the 1984 article on Minnesota’s first Lesser Black-backed Gull, the page and issue it’s on, the county the bird was in, and the species and its family.</figcaption>
+</figure>
 
 Building it turned up a mess I'd made. Search, tagging, and the graph each had their own list of old bird names, and none of them said what kind of change each name went through. Now there's one curated file that all three read, and each row says whether the old name was renamed, split, lumped, or is just a common misspelling. The search synonyms are generated from it.
 
