@@ -1,16 +1,16 @@
 ---
-title: "A forecast for count day: what will the Bloomington CBC find?"
+title: "CBC Forecast: what will a Christmas Bird Count find on count day?"
 pubDate: 2026-12-09
-description: I built a forecast for my Christmas Bird Count from 60 years of results and the weather. Cold drives gulls away, weather barely changes which species get found, and a plain average is hard to beat.
+description: I built a forecast tool for Christmas Bird Count circles from Audubon's count history and the weather, and ran it on my own count. Cold drives gulls away, weather barely changes which species get found, and a plain average is hard to beat.
 ---
 
-Every December, somebody asks me what we're going to get on the count. I usually say something about open water and whatever's been reported lately. This year I wanted a better answer, so I built one: the [CBC Forecast](https://bloomingtoncbc.org/cbc-forecast/) for the Bloomington, MN Christmas Bird Count. It updates every morning for the two weeks before count day, through count day itself (December 19).
+Every December, somebody asks me what we're going to get on the count. I usually say something about open water and whatever's been reported lately. This year I wanted a better answer, so I built one: [CBC Forecast](https://github.com/lizmstanley/cbc-forecast), a tool that can be run for any count circle. I ran it against my own circle, Bloomington, MN, to produce the [forecast page](https://bloomingtoncbc.org/cbc-forecast/) on our website. That page updates every morning for the two weeks before count day, through count day itself (December 19). The results below are Bloomington's.
 
-It answers three questions. Which species will we likely find? How many of each? And what's the species total? Underneath that is the question I actually wanted answered: how much does the weather matter?
+The forecast answers three questions. Which species will we likely find? How many of each? And what's the species total? Underneath that is the question I actually wanted answered: how much does the weather matter?
 
 ## The data
 
-The count history comes from the MOU's published CBC results: 60 counts for our circle, with each species, the number seen, and whether it was only seen during count week. The number of participants each year was harder to find. It's not in the results tables. It turns up on a per-species chart, as a second line on the right axis. Since every species chart has the same participant line, I pull it from a species found every year.
+The count history comes from Audubon's CBC data. Anyone can request the raw data from [Audubon](https://www.audubon.org/community-science/christmas-bird-count/explore-christmas-bird-count-data): every count with its date, each species with the number found, count week species, the number of counters and party hours, and the weather counters recorded on count day. The tool loads one circle from that download. When a regional group publishes counts newer than the download, those can be added as a supplement. For Bloomington, that's the 2025 count, from the MOU's published CBC results.
 
 Then the weather and everything around it, all public:
 
@@ -35,7 +35,7 @@ So now inputs are tested by species group (waterfowl, gulls, ground feeders, and
 
 ## What I found
 
-**Cold sends the gulls away.** The median gull total is 405 on the mildest third of counts, 21 on the middle third, and 6 on the coldest. When the water freezes up, water birds either crowd onto the last open water or leave. For gulls, the answer is leave. Freezing degree-days before the count carry most of it. Waterfowl numbers, on the other hand, don't follow the local weather. Snow depth up north does a little better for them.
+**Cold sends the gulls away.** The median gull total is 405 on the mildest third of counts, 21 on the middle third, and 6 on the coldest. When the water freezes up, water birds either crowd onto the last open water or leave. For gulls, the answer is leave, and freezing degree-days before the count carry most of it. Canada Geese mostly leave too, at less than half the number found after a cold stretch. Mallards and Common Mergansers stay put on the open river. Common Goldeneyes go the other way: 6 on the mildest third of counts, 50 on the coldest. That one looks like crowding onto the last open water, and it's next on my list to test properly.
 
 **Weather barely changes which species get found.** For found or not found, weather passed for no species group. Turnout matters much more (more on that below).
 
@@ -63,4 +63,6 @@ Forecasts this far out are rough, and the page says so. It switches to the Natio
 
 ## What's next
 
-After December 19, I'll see how it did. I'm also reworking it to run from Audubon's CBC raw data, so any circle can use it, including ones without published MOU results. The code is on [GitHub](https://github.com/lizmstanley/cbc-forecast).
+After December 19, I'll see how it did. The code is on [GitHub](https://github.com/lizmstanley/cbc-forecast), and it's getting a setup command that takes a circle code and an Audubon data download and finds the nearby public weather, river, and lake ice sources for that circle.
+
+CBC data assets are provided by the National Audubon Society and through the generous efforts of Birds Canada and countless volunteers across the Western Hemisphere. See [audubon.org](https://www.audubon.org) and [christmasbirdcount.org](https://www.christmasbirdcount.org).
