@@ -1,0 +1,173 @@
+---
+title: "Making 95 years of The Loon searchable"
+pubDate: 2026-12-08
+description: Building hybrid search and a knowledge graph over the Minnesota Ornithologists' Union journal, from noisy 1930s scans to a species index that grades itself against the human one.
+draft: false
+---
+
+The Minnesota Ornithologists' Union (MOU) has published a journal since 1929. It was *The Flicker* until 1964, when it became *The Loon*. Every issue is on [moumn.org](https://moumn.org/loon/?family=issues) as a PDF, one file per year, going back to the first volume. That's nearly a century of first state records, nesting notes, seasonal reports, and Christmas Bird Count summaries.
+
+And you can't search any of it.
+
+The only way in is the species index: pick a bird, get a list of volumes and page numbers, then open the right year's PDF and scroll. If what you want isn't a species (a place, a person, a behavior, "what was going on at Big Stone Lake in the 1930s"), you're out of luck.
+
+I'm a life member of the MOU, and this year I started serving as an alternate on the MOU Records Committee (MOURC), which reviews reports of rare birds in the state. That work sends me into old issues of the journal a lot: what was the last accepted record, who saw it, what did the write-up say. Doing that through the species index and a stack of PDFs is what got me interested in this.
+
+So I'm building [loon-graphrag](https://github.com/lizmstanley/loon-graphrag): full text search over the whole archive, with every result cited to volume and page, plus a knowledge graph of species, names, counties, and articles.
+
+## How the existing index works
+
+Before building anything, I wanted to know what the species index actually is. It has two parts.
+
+The first maps species to pages: about 161,500 entries, covering every year from 1929 through 2025. When I lined it up against the 1984 issue, it matched the printed "Index to Volume 56" at the back of the last issue of the year. So someone transcribed the printed annual indexes, then updated the names to current taxonomy. The 1984 text says "Herring Gull" and "Goshawk", while the index says "American Herring Gull" and "American Goshawk".
+
+It has gaps. 2,240 entries have no year, so there's no way to know which volume they point to. It's species only, 499 names in all. And when I did a rough comparison against the text of that 1984 issue, 552 species/page pairs showed up in both, 284 only in the index, and 165 only in the text. Most of that difference is renamed species and group headings like "Blackbird" or "Duck".
+
+The second part lists articles and notes by species: 5,991 entries with a headline, volume, and page. It peaks in the 1980s with 1,327 entries, drops to 227 for the entire 2010s, and has nothing at all for 2018. The site also notes that seasonal reports aren't indexed, which is where most of the species content is.
+
+A hand-built index is precise about what it covers. It just doesn't cover much.
+
+## What the PDFs look like
+
+I started with five sample issues from different eras: 1936, 1957, 1964, 1984, and 2018.
+
+Good news first: all five have a text layer. The older ones are scans with OCR (optical character recognition) added later, and the 2018 issue was born digital.
+
+The OCR in the 1936 issue is rough. "the" comes out as "tho", "early" as "oarly", and "Lake" as "La.ko". Later issues are two columns, so plain text extraction interleaves them line by line.
+
+Page numbers turned out to be more interesting than I expected. The printed page number is in a running header or footer, and it doesn't match the PDF page. Pagination runs through the whole volume, so page 5 of the September 1957 PDF is printed page 91. The header text changes by era:
+
+```
+19 - The Flicker, 1936
+September, 1957        91
+214        The Loon Vol. 56
+142        The Loon Volume 90
+```
+
+Volume number is the year minus 1928. Since every citation needs volume and printed page, extraction reads the page number off each page and records whether it found it there, inferred it from neighboring pages, or couldn't find it at all.
+
+## The design
+
+The pipeline has three parts.
+
+1. **Extraction.** [Docling](https://github.com/docling-project/docling) handles layout: reading order across columns, tables kept as tables, running headers stripped. Each issue becomes a set of chunks, and each chunk carries journal, year, volume, issue, and printed page. A chunk never crosses a page boundary, so every citation points at exactly one page.
+2. **Search.** [OpenSearch](https://opensearch.org/) does both keyword (BM25) and vector search in one index, and merges the two result lists with reciprocal rank fusion. Keyword search catches exact names, like a county or an observer's initials. Vector search catches the idea behind a query when the words don't match. Fuzzy matching absorbs OCR errors like "tho".
+3. **Graph.** [Neo4j](https://neo4j.com/) holds species, every name a species has had, families, counties, issues, articles, and pages. It's loaded from the species index and the AOU and Clements checklists, and later links to the extracted text.
+
+I went with OpenSearch alone for search rather than adding pgvector alongside it. One index doing keyword search, vectors, filters, and highlighting is one less thing to keep in sync.
+
+Bird names are the domain problem that makes this more than a generic search box. Older issues use names that have since changed: Blue Goose is now Snow Goose, and Gray Jay is now Canada Jay (which it also was before 1957, just to keep things interesting). A search for the current name has to find the old one, and the other way round. That happens two ways: a synonym list in OpenSearch at search time, and name history in the graph (renamed, split, lumped) that can expand a query before it runs.
+
+## Does it work?
+
+The five sample issues came out to 952 chunks. A few searches against them:
+
+- "Roseate Spoonbill Bloomington" returns the 2018 article on pages 141 and 142. It also returns the contents page, which mentions the same three words, at the top. Fair enough, but a contents page isn't what anyone wants, so that's on the list.
+- "Canada Jay" returns pages from 1964 and 1984 that only say "Gray Jay", including the 1984 seasonal report entry. Neither year uses the current name.
+- "Peregrine Falcon" finds a 1964 page that calls it a Duck Hawk, where the OCR also mangled "Falcon" into `E<'alcon`.
+- "Peregrlne Falcon", misspelled on purpose, still lands on the same pages. One of them has its own OCR misread, "Falcoln", which also matches.
+
+Each result comes back cited, like *The Loon* Vol. 90, No. 4 (2018), p. 141.
+
+## Can't we decide what each page is about?
+
+My first reaction to the hand-built index was that this is what TF-IDF is for. And it partly is. BM25 scores how strongly a word marks a page compared to the rest of the archive, every time someone searches.
+
+What it can't do is decide. A seasonal report lists a couple hundred species, each named a few times. A two-paragraph note documenting a first state record names its species just as often. Word counts don't know the difference. Nor do they know that "Gray Jay" counts toward Canada Jay, or that a species in a title matters more than one in a list.
+
+So the project builds its own index, in two layers:
+
+- **Species tagging** on every chunk: a dictionary of every current and historical name and banding code, fuzzy matching for OCR errors, and a weight for where the name appears (title, body, list, caption). It's cheap and repeatable, and it covers seasonal reports.
+- **Subject detection** for articles and notes only: an LLM reads each one and says which species it's actually about and what kind of record it reports (first state record, nesting, high count). An article titled "Minnesota's First Lesser Black-backed Gull" is about the gull, even if it mentions dozens of other birds seen that day. Tagging would list them all.
+
+Then I grade both against the human index. The species-to-page index is the answer key for tagging, and the article index is the answer key for subjects. Each grade comes as three numbers:
+
+- **Precision** is how many of the species I named are right. If I tag 10 species on a page and 9 of them are in the index, precision is 0.9. Low precision means naming too many.
+- **Recall** is how many of the species in the index I found. If the index lists 10 and I found 8, recall is 0.8. Low recall means missing things.
+- **F1** combines the two into one number, and it's only high when both are. Tag every bird in the checklist on every page and recall is perfect, but precision and F1 are terrible. 1.0 is a perfect score.
+
+The other piece is which years get graded. The settings (how much a name in a title counts, how sure a match has to be) are adjusted to score well against the index on a set of tuning years. The rest are held out: never used for adjusting anything. Scoring well on the years you tuned on is like acing a test after studying the answer key, so it doesn't prove much. The held-out years are the real test, since they show how it does on issues it has never seen.
+
+### Tagging results
+
+The weights were tuned on three of the sample issues: 1957, 1964, and 1984. After that I fetched twelve more years from moumn.org, spread from 1950 to 2014, and scored all 17 years without retuning. The scorer splits on years ending in 4 or 7, so "held-out" below means the 11 years that weren't part of any tuning.
+
+| | Pages | Precision | Recall | F1 |
+|---|---:|---:|---:|---:|
+| Held-out years | 1,768 | 0.860 | 0.918 | 0.888 |
+| Tuning years | 728 | 0.896 | 0.965 | 0.929 |
+| *The Flicker* (1936 to 1962) | 291 | 0.552 | 0.666 | 0.604 |
+| *The Loon* (1964 to 2018) | 2,205 | 0.900 | 0.953 | 0.926 |
+
+On *The Loon* the tagger and the human index agree about nine times in ten, both ways, across more than 2,000 pages. *The Flicker* looks much worse, and most of that turned out to be the index's page numbers, not the tagging.
+
+A few things the scoring turned up about the human index itself:
+
+- For many issues, the index is off by a fixed number of pages. In the 1962 volume it's 2 pages for the first issue, then 4, 6, and 8. Something adds two pages per issue in the index's count, maybe the covers, but I haven't confirmed that. The scorer allows a constant shift per issue, up to 6 pages. Widening that to 14 brings *The Flicker* up to an F1 of 0.784 and the held-out years to 0.908. The 1950 volume still scores low even then, because the shift changes partway through an issue.
+- The first round of tuning set the weight for historical names to zero. The index skips so many pages that use an old name that tagging "Gray Jay" as Canada Jay looked like a mistake. The tuner now has to keep every kind of name match able to tag on its own.
+- The printed annual index pages list species as sub-entries ("Common, 15" under "Grackle"), so they're left out of scoring.
+
+### Subject detection
+
+For each article and note, the LLM gets the text and the species the tagger found, and says which species it's about and what kind of record it reports.
+
+The first real run on the sample issues, actually calling the model rather than a dry run that only lists what it would send, found the right species (recall 0.854) but named way too many (precision 0.340). The article on Minnesota's first Lesser Black-backed Gull came back with the gull plus 54 other subjects, every bird seen on the trips it describes. The index lists only the gull. On top of that, pages of short notes were being read as one long article, so every note picked up the other notes' species.
+
+Two fixes. The prompt now says a subject is a species the headline names or the article is mainly about, and birds seen along the way don't count. And notes sections are split on their titles in code, before anything goes to the model. On the tuning years, precision went from 0.340 to 0.909 and F1 from 0.486 to 0.920.
+
+Then I ran it on all 17 years:
+
+| | Articles | Precision | Recall | F1 |
+|---|---:|---:|---:|---:|
+| Held-out years | 236 | 0.890 | 0.723 | 0.798 |
+| Tuning years | 118 | 0.886 | 0.832 | 0.858 |
+| Held-out, without Records Committee reports | 229 | 0.884 | 0.840 | 0.861 |
+
+Precision held up. Recall dropped, and most of that comes from one kind of article. The Records Committee proceedings review a batch of rare bird reports, and the index lists every species in them, often 15 to 25 per report. The model, told to pick what an article is mainly about, picks one or two. Seven of those reports account for 97 of the 171 species the held-out years missed, which is why recall for the 1990s is only 0.571. That's a definition problem more than a model problem. For those reports, every species reviewed probably should count as a subject.
+
+The extras are mostly short notes that mention a handful of other birds, where the index picked just one.
+
+The full run sent 1,233 articles and cost $0.66, or about 4 cents per year of the journal.
+
+## The graph
+
+The graph is loaded now, from the species index and the checklists: 17,020 pages, 3,672 articles, 375 issues, 87 counties, and 2,487 bird names pointing at 2,304 species. A full load takes about 44 seconds, and it can be dropped and rebuilt any time, which makes it easy to change my mind about the model.
+
+Building it turned up a mess I'd made. Search, tagging, and the graph each had their own list of old bird names, and none of them said what kind of change each name went through. Now there's one curated file that all three read, and each row says whether the old name was renamed, split, lumped, or is just a common misspelling. The search synonyms are generated from it.
+
+The kind matters. Gray Jay to Canada Jay is a rename, so one old name points at one species. Mew Gull was split into Short-billed Gull and Common Gull, so an old Minnesota Mew Gull record could be either one, and it now tags both. Before, it quietly picked Short-billed Gull.
+
+Here's the kind of query the graph is for, every page that mentions Canada Jay under any of its names:
+
+```cypher
+MATCH (s:Taxon {name: "Canada Jay"})<-[:REFERS_TO]-(n:TaxonName)<-[:MENTIONS]-(p:Page)
+RETURN n.name, p.page_id
+ORDER BY p.page_id
+```
+
+Right now that returns 627 pages, all under "Canada Jay", because the species index uses current names. The pages that say "Gray Jay" show up under that name once the tags from the extracted text go into the graph, which is next.
+
+## Running it yourself
+
+The repository has no PDFs in it. The journal is the MOU's, and I don't want to republish it. Instead there's a fetch command that downloads the public year PDFs from moumn.org into a local cache: a range of years by default, or the whole archive with an explicit flag. It makes one request at a time with a delay between them, caches everything, and skips the most recent two years, which are for members only.
+
+The full archive is around 11 GB, and the MOU site runs on shared hosting. So please only fetch the years you need.
+
+You'll need Python with [uv](https://docs.astral.sh/uv/) and Docker. Then:
+
+```sh
+uv sync --extra extract --extra embed
+uv run loon-fetch 1960-1969      # download a decade, politely
+uv run loon-extract data/pdfs    # PDFs to cited chunks
+docker compose up -d             # OpenSearch, Dashboards, and Neo4j, local only
+uv run loon-index                # embed and index the chunks
+uv run loon-search "Gray Jay" --years 1960-1969
+```
+
+## Where it stands
+
+Working now: fetching from moumn.org, extraction with page citations for both single issues and whole years, the OpenSearch index with historical-name synonyms, hybrid search, species tagging, and subject detection, each scored against the human index on 17 years of the journal. The graph is loaded from the species index.
+
+In progress: running every public year of the journal through the whole pipeline, with the tagging retuned on all the tuning years, and scoring search itself against the index (does the right page come back first, or at least in the top ten).
+
+Still ahead: putting the tags and subjects from the text into the graph, treating Records Committee reports as the lists they are, and the MCP server, so the search and the graph can be queried from an AI assistant directly, with citations attached.
