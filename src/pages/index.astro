@@ -79,6 +79,24 @@ const latestPosts = (await getPosts()).slice(0, LATEST_POST_COUNT);
 					eBird sightings to map layers, results data entry into Audubon and MOU, and count sheet
 					transcription.
 				</ProjectCard>
+				<ProjectCard
+					kind="Search and graph"
+					title="loon-graphrag"
+					href="https://github.com/lizmstanley/loon-graphrag"
+					stack={['Python', 'OpenSearch', 'Neo4j', 'Claude API']}
+				>
+					Full text search and a knowledge graph over nearly a century of the MOU's journal, with
+					every result cited to volume and page. In progress.
+				</ProjectCard>
+				<ProjectCard
+					kind="Data analysis"
+					title="cbc-forecast"
+					href="https://github.com/lizmstanley/cbc-forecast"
+					stack={['Python', 'PostGIS', 'Weather data']}
+				>
+					How count-day weather shapes Christmas Bird Count results, and a forecast of what a count
+					will likely find. In progress.
+				</ProjectCard>
 			</div>
 
 			{
