@@ -55,6 +55,8 @@ We have 75 to 80 registered counters and companions this year, more than any pas
 
 The forecast page explains the results in non-technical terms, and links to the [full method](https://github.com/lizmstanley/cbc-forecast/blob/main/docs/method.md) for anyone who wants the details. It also says outright when there's no snow on the ground. Right now there isn't any, and the forecast only calls for about an inch by count day.
 
+## This year's forecast
+
 The live forecast is at [bloomingtoncbc.org/cbc-forecast](https://bloomingtoncbc.org/cbc-forecast/), updated every morning.
 
 As of December 9, 10 days out: an expected total of 60 species, with an 80% range of 51 to 71. The long-range weather looks mild, with a low around 28 and a high around 35, which is milder than 52 of the 59 past counts with weather. And none of the tracked metro lakes have frozen yet. If the gulls and the ground feeders behave the way they have in the past, that's good news for both.
