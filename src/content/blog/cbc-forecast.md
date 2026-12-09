@@ -35,7 +35,7 @@ So now inputs are tested by species group (waterfowl, gulls, ground feeders, and
 
 ## What I found
 
-**Cold sends the gulls away.** The median gull total is 405 on the mildest third of counts, 21 on the middle third, and 6 on the coldest. I expected the reverse, with gulls crowding onto the last open water. Freezing degree-days before the count carry most of it.
+**Cold sends the gulls away.** The median gull total is 405 on the mildest third of counts, 21 on the middle third, and 6 on the coldest. When the water freezes up, water birds either crowd onto the last open water or leave. For gulls, the answer is leave. Freezing degree-days before the count carry most of it. Waterfowl numbers, on the other hand, don't follow the weather at all.
 
 **Weather barely changes which species get found.** For found or not found, weather passed for no species group. Most of what the forecast knows comes from turnout, the long-term trend, and each species' recent history.
 
