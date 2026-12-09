@@ -11,7 +11,7 @@ const aiPractice = [
 	'I own the plan. Each project starts as a written plan with the outcome, principles, scope, milestones, and the assumptions that still need proof. It gets broken into issues that name the actual files, the design, the rejected alternatives, and the constraints.',
 	'Each issue runs through a pipeline of skills I built: a spec checked against the code, implementation, verification, then several review passes before a PR opens. I review and merge.',
 	'I check AI output the way I would check a teammate\'s code: against the schema, the transaction boundaries, the failure modes, and the license terms of anything it pulls in.',
-	'At work I turned that discipline into policy, with branch protections, AI-change detection, approval requirements, and bypass visibility for high-risk AI-assisted changes.',
+	'At work I turned that discipline into org-wide policy, with branch protections, AI-change detection, approval requirements, and bypass visibility for high-risk AI-assisted changes.',
 ] as const;
 
 const jobs = [
@@ -21,9 +21,9 @@ const jobs = [
 		dates: '2026 to present',
 		points: [
 			'Lead the backend team in a multi-tenant, regulated healthcare environment. Ran a compliance, reliability, and scalability audit of the core product\'s database layer, tracing incidents to root causes across infrastructure, schema, and data access code.',
-			'Built a decoupled PostgreSQL (RDS) access layer for multi-tenancy, PHI isolation, and transaction management.',
-			'Set up database migration governance: DDL/DML separation, transactional safety, and GitHub Actions pipelines, so every schema change is reviewed and auditable.',
-			'Use AI for the high-risk work and make it safe for other teams: wrote the database rules for AI code review, proved them with evals, and put guardrails on AI-assisted changes (branch protections, AI-change detection, approval requirements, and bypass visibility). Other teams\' review tools build on those rules.',
+			'Designed and built a decoupled PostgreSQL (RDS) access layer for multi-tenancy, PHI isolation, and transaction management.',
+			'Established database migration governance: DDL/DML separation, transactional safety, and GitHub Actions pipelines, so every schema change is reviewed and auditable.',
+			'Built the database rules for AI code review, proved them with evals, and put guardrails on high-risk AI-assisted changes (branch protections, AI-change detection, approval requirements, and bypass visibility). Other teams\' review tools build on those rules.',
 		],
 	},
 	{
@@ -31,9 +31,17 @@ const jobs = [
 		company: 'Vizion API',
 		dates: '2021 to 2026',
 		points: [
-			'Designed and built a full-text and geospatial search API for ocean freight container tracking (Python/FastAPI, PostgreSQL, OpenSearch, Redis, MongoDB, Neo4j) on AWS ECS/Fargate. 500k requests per day at under 100 ms, owned end to end.',
-			'Built async ingestion scrapers (TypeScript, Node.js, Puppeteer, AWS serverless) for carrier, terminal, and port data.',
-			'Provisioned AWS infrastructure with Terraform and CI/CD with GitHub Actions. Wrote the unit and API regression suites (Jest, Pytest, Postman/Newman).',
+			'Designed and owned end to end a full-text and geospatial search API for ocean freight container tracking (Python/FastAPI, PostgreSQL, OpenSearch, Redis, MongoDB, Neo4j) on AWS ECS/Fargate, serving 500k requests per day at under 100 ms.',
+			'Architected and built async ingestion pipelines and scrapers (TypeScript, Node.js, Puppeteer, AWS serverless) for carrier, terminal, and port data.',
+			'Provisioned AWS infrastructure with Terraform and CI/CD with GitHub Actions, and built unit and API regression suites (Jest, Pytest, Postman/Newman).',
+		],
+	},
+	{
+		title: 'Lead Software Engineer',
+		company: 'TeachForward',
+		dates: '2020',
+		points: [
+			'Led the team building the company\'s next flagship product. Set coding standards and ran code reviews for internal and offshore teams.',
 		],
 	},
 	{
@@ -45,13 +53,32 @@ const jobs = [
 			'Built APIs that ingest and bulk-write millions of weather observations per day, using Node.js transform streams for throughput. Redesigned MongoDB schemas for performance at scale.',
 		],
 	},
+] as const;
+
+const projects = [
 	{
-		title: 'Lead Software Engineer',
-		company: 'TeachForward',
-		dates: '2020',
-		points: [
-			'Led the team building the company\'s next flagship product. Set coding standards and ran code reviews for internal and offshore teams.',
-		],
+		name: 'kysely-transactional',
+		href: 'https://github.com/lizmstanley/kysely-transactional',
+		stack: 'TypeScript, PostgreSQL, Kysely, AsyncLocalStorage',
+		detail: 'Spring-style declarative transaction boundaries for Kysely with propagation rules, savepoints, lifecycle hooks, row-level security context, and external-call guards. Published on npm with Postgres 17 Testcontainers tests and a one-command Docker demo.',
+	},
+	{
+		name: 'birdspotter (CBC Circle Manager, CBC Scout, Birdspotter)',
+		href: 'https://github.com/lizmstanley/birdspotter',
+		stack: 'TypeScript, React, PGlite, MapLibre, Bun',
+		detail: 'Local-first web and phone apps for Christmas Bird Count compilers and field counters. Backed by PostgreSQL in the browser (versioned migrations, partial unique indexes, composite foreign keys, business views) plus an optional local database server compiled to single-file cross-OS binaries.',
+	},
+	{
+		name: 'loon-graphrag',
+		href: 'https://github.com/lizmstanley/loon-graphrag',
+		stack: 'Python, OpenSearch, Neo4j, Docling, Claude API',
+		detail: 'Hybrid BM25 + vector search and a Neo4j knowledge graph over 95 years of The Flicker and The Loon, with volume-and-page citations and held-out F1 evaluation against the human species index.',
+	},
+	{
+		name: 'birding-schema',
+		href: 'https://github.com/lizmstanley/birding-schema',
+		stack: 'JSON Schema, TypeScript, Python',
+		detail: 'Shared JSON Schema (draft 2020-12), cross-language conformance test cases, and generated TypeScript and Python types keeping birdspotter and qbird in sync.',
 	},
 ] as const;
 
@@ -62,7 +89,7 @@ const skills = [
 	{ group: 'Data', items: 'PostgreSQL, MongoDB, OpenSearch/Elasticsearch, Redis, Neo4j, Oracle' },
 	{ group: 'Cloud and infrastructure', items: 'AWS (ECS/Fargate, Lambda, RDS, SQS, SNS, S3), Terraform, Docker, Kubernetes, GitHub Actions' },
 	{ group: 'Frameworks and testing', items: 'Node.js, FastAPI, NestJS, Express, Spring Boot, Jest, Vitest, Pytest, JUnit' },
-	{ group: 'AI', items: 'Claude Code, GitHub Copilot, custom agent skills for spec, implementation, and review' },
+	{ group: 'AI', items: 'Claude Code, GitHub Copilot, custom agent skills and evals for spec, implementation, and review' },
 ] as const;
 
 const education = [
@@ -72,7 +99,7 @@ const education = [
 ] as const;
 
 const community = [
-	{ role: 'Compiler, Bloomington, MN Christmas Bird Count', dates: '2020 to present', detail: '60+ volunteers across 24 areas and 175 square miles.' },
+	{ role: 'Compiler, Bloomington, MN Christmas Bird Count', dates: '2020 to present', detail: '80+ volunteers across 24 areas and 175 square miles.' },
 	{ role: 'Animal care volunteer, Richardson Nature Center', dates: '2009 to present', detail: 'Education birds of prey: American kestrel, broad-winged hawk, and great horned owl.' },
 	{ role: 'Minnesota Master Naturalist', dates: '2009 to present', detail: 'Conservation projects, talks, and birding and native plant tours.' },
 	{ role: 'Bass trombone, Northern Winds Concert Band', dates: '2024 to present', detail: 'Free concerts at nonprofit venues around the Twin Cities.' },
@@ -82,14 +109,14 @@ const community = [
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={`Resume | ${SITE_TITLE}`} description="Liz Stanley, senior backend engineer: resume" />
+		<BaseHead title={`Resume | ${SITE_TITLE}`} description="Liz Stanley, backend and database engineer: resume" />
 	</head>
 	<body>
 		<Header />
 		<PageHero
 			eyebrow="Resume"
-			title="Senior Backend Engineer"
-			subtitle="I design and build backend systems and databases, and I use AI as a force multiplier for my engineering judgment."
+			title="Backend & Database Engineer"
+			subtitle="Staff-level backend and data systems engineering: PostgreSQL architecture, multi-tenancy, transactions, and disciplined AI workflows."
 		/>
 		<main>
 			<div class="layout">
@@ -97,10 +124,10 @@ const community = [
 					<section>
 						<h2>Summary</h2>
 						<p>
-							I'm a backend engineer focused on databases and data access: schema design, migrations,
-							multi-tenancy, transactions, and the code that talks to them. I've spent most of my
-							career in startups and as a consultant, owning systems end to end from data model to
-							infrastructure to CI/CD.
+							I'm a backend and database engineer focused on schema design, migrations, multi-tenancy,
+							transactions, and the data access layers that talk to them. I've spent most of my career in
+							startups and as a consultant, owning systems end to end from data model to infrastructure to
+							CI/CD and setting engineering standards across teams.
 						</p>
 						<p>
 							Software engineering has always been problem solving and analysis. Typing was never the
@@ -148,6 +175,21 @@ const community = [
 						<h2>How I work with AI</h2>
 						<ul>
 							{aiPractice.map((point) => <li>{point}</li>)}
+						</ul>
+					</section>
+
+					<section>
+						<h2>Selected open source &amp; projects</h2>
+						<ul class="plain projects">
+							{
+								projects.map((project) => (
+									<li>
+										<strong><a href={project.href}>{project.name}</a></strong>
+										<span class="meta">{project.stack}</span>
+										<span>{project.detail}</span>
+									</li>
+								))
+							}
 						</ul>
 					</section>
 
@@ -203,12 +245,19 @@ const community = [
 						<li><a href={LINKEDIN_URL}>LinkedIn</a></li>
 						<li><a href={GITHUB_URL}>GitHub</a></li>
 					</ul>
+					<button type="button" class="print-button" id="print-resume">Print / Save PDF</button>
 				</aside>
 			</div>
 		</main>
 		<Footer />
 	</body>
 </html>
+
+<script>
+	document.getElementById('print-resume')?.addEventListener('click', () => {
+		window.print();
+	});
+</script>
 
 <style>
 	.layout {
@@ -241,6 +290,9 @@ const community = [
 	.plain li {
 		display: grid;
 		gap: 0.15rem;
+	}
+	.projects li + li {
+		margin-top: 1.1rem;
 	}
 	.skills {
 		display: grid;
@@ -277,6 +329,23 @@ const community = [
 	.links {
 		margin: 1rem 0 0;
 	}
+	.print-button {
+		margin-top: 1.25rem;
+		width: 100%;
+		padding: 0.5rem 1rem;
+		font: inherit;
+		font-size: 0.9rem;
+		font-weight: 700;
+		color: var(--spruce);
+		background: transparent;
+		border: 1px solid var(--spruce);
+		border-radius: 999px;
+		cursor: pointer;
+	}
+	.print-button:hover {
+		color: var(--paper);
+		background: var(--spruce);
+	}
 	@media (max-width: 820px) {
 		.layout {
 			grid-template-columns: 1fr;
@@ -291,7 +360,7 @@ const community = [
 			align-items: center;
 		}
 		.portrait {
-			grid-row: span 3;
+			grid-row: span 4;
 			margin: 0;
 		}
 		.links {
@@ -303,11 +372,18 @@ const community = [
 		.plain.links li + li {
 			margin-top: 0;
 		}
+		.print-button {
+			grid-column: 2;
+			width: auto;
+			justify-self: start;
+			margin-top: 0.5rem;
+		}
 	}
 	@media print {
 		:global(header),
 		:global(footer),
-		:global(.page-hero .watermark) {
+		:global(.page-hero .watermark),
+		.print-button {
 			display: none;
 		}
 		.layout {

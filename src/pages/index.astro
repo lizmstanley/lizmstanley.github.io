@@ -22,7 +22,7 @@ const latestPosts = (await getPosts()).slice(0, LATEST_POST_COUNT);
 		<main>
 			<section class="hero">
 				<div class="intro">
-					<p class="eyebrow">Software engineer &middot; CBC compiler</p>
+					<p class="eyebrow">Backend &amp; database engineer &middot; CBC compiler</p>
 					<h1>I build software, and I <em>watch birds</em>.</h1>
 					<p class="lede">
 						I've been a software engineer for over 15 years. Outside of work I'm the compiler for
@@ -44,13 +44,13 @@ const latestPosts = (await getPosts()).slice(0, LATEST_POST_COUNT);
 			</div>
 			<div class="grid">
 				<ProjectCard
-					kind="Phone app"
-					title="Birdspotter"
-					href="/birdspotter/app/"
-					stack={['PWA', 'MapLibre', 'eBird API']}
+					kind="Library"
+					title="kysely-transactional"
+					href="https://github.com/lizmstanley/kysely-transactional"
+					stack={['TypeScript', 'PostgreSQL', 'Kysely', 'AsyncLocalStorage']}
 				>
-					For any birder: a map of where you are, with recent sightings and eBird hotspots around
-					you. Installs to your phone's home screen.
+					Spring-style declarative transaction boundaries for Kysely using AsyncLocalStorage and
+					standard decorators, with savepoints, RLS context, and external-call guards.
 				</ProjectCard>
 				<ProjectCard
 					kind="Web app"
@@ -59,7 +59,16 @@ const latestPosts = (await getPosts()).slice(0, LATEST_POST_COUNT);
 					stack={['TypeScript', 'React', 'PGlite', 'MapLibre']}
 				>
 					A browser-only app for Christmas Bird Count compilers: roster, area assignments, and
-					results, with Postgres running inside the browser.
+					results, with PostgreSQL running in the browser or an optional local DB server.
+				</ProjectCard>
+				<ProjectCard
+					kind="Search and graph"
+					title="loon-graphrag"
+					href="https://github.com/lizmstanley/loon-graphrag"
+					stack={['Python', 'OpenSearch', 'Neo4j', 'Claude API']}
+				>
+					Hybrid search and a Neo4j knowledge graph over nearly a century of the MOU's journal, with
+					volume-and-page citations and held-out F1 evaluation.
 				</ProjectCard>
 				<ProjectCard
 					kind="Phone app"
@@ -71,22 +80,13 @@ const latestPosts = (await getPosts()).slice(0, LATEST_POST_COUNT);
 					been seen nearby, and records the party's hours and miles.
 				</ProjectCard>
 				<ProjectCard
-					kind="Scripts"
-					title="cbc_utils"
-					href="https://github.com/lizmstanley/cbc_utils"
-					stack={['Python', 'TypeScript', 'Puppeteer']}
+					kind="Phone app"
+					title="Birdspotter"
+					href="/birdspotter/app/"
+					stack={['PWA', 'MapLibre', 'eBird API']}
 				>
-					eBird sightings to map layers, results data entry into Audubon and MOU, and count sheet
-					transcription.
-				</ProjectCard>
-				<ProjectCard
-					kind="Search and graph"
-					title="loon-graphrag"
-					href="https://github.com/lizmstanley/loon-graphrag"
-					stack={['Python', 'OpenSearch', 'Neo4j', 'Claude API']}
-				>
-					Full text search and a knowledge graph over nearly a century of the MOU's journal, with
-					every result cited to volume and page. In progress.
+					For any birder: a map of where you are, with recent sightings and eBird hotspots around
+					you. Installs to your phone's home screen.
 				</ProjectCard>
 				<ProjectCard
 					kind="Data analysis"
@@ -94,8 +94,8 @@ const latestPosts = (await getPosts()).slice(0, LATEST_POST_COUNT);
 					href="https://github.com/lizmstanley/cbc-forecast"
 					stack={['Python', 'PostGIS', 'Weather data']}
 				>
-					How count-day weather shapes Christmas Bird Count results, and a forecast of what a count
-					will likely find. In progress.
+					How count-day weather and land cover shape Christmas Bird Count results, and a forecast of
+					what a count will likely find. In progress.
 				</ProjectCard>
 			</div>
 
