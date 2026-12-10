@@ -17,10 +17,11 @@ I put together a small standalone example repo, [neo4j-aura-private-csv](https:/
 
 The S3 bucket stays completely private, with "Block all public access" turned on. CSV files are stored under an environment prefix like `dev/bird_nodes.csv` or `prod/bird_nodes.csv`.
 
-CloudFront sits in front of that bucket with two settings doing the real work:
+CloudFront sits in front of that bucket with three settings doing the real work:
 
 1. **Origin Access Control (OAC)** with "Sign requests" enabled, paired with the S3 bucket policy CloudFront generates. That lets CloudFront read from the private bucket while keeping every direct S3 request blocked.
 2. **Restrict viewer access** set to **Trusted key groups**. Any request to the CloudFront distribution without a valid signature gets rejected.
+3. **`CachingDisabled` cache policy** on the behavior. CloudFront's default cache policy ignores the signed-URL query parameters, so if you overwrite the same S3 key (`dev/bird_nodes.csv`), a cached edge copy could quietly serve stale CSV data on your next reload.
 
 For signing keys, each developer who runs the loader generates their own 2048-bit RSA keypair locally:
 
@@ -116,6 +117,8 @@ The Cypher files don't know or care where the CSV came from. Here is the node lo
 
 ```cypher
 LOAD CSV WITH HEADERS FROM $csv_url AS row
+WITH row
+WHERE row.kind IN $allowed_kinds
 CALL (row) {
     MERGE (e:BirdEntity:$(row.kind) {id: row.id, kind: row.kind, env: $env})
     SET e.name = row.name
@@ -128,18 +131,21 @@ And the relationship load (`cypher/04_load_relationships.cypher`):
 LOAD CSV WITH HEADERS FROM $csv_url AS row
 WITH row
 WHERE toInteger(row.confidence) >= $min_confidence
+  AND toUpper(row.relationship) IN $allowed_relationships
 CALL (row) {
     MATCH (a:BirdEntity {id: row.from_id, kind: row.from_kind, env: $env})
     MATCH (b:BirdEntity {id: row.to_id, kind: row.to_kind, env: $env})
     MERGE (a)-[r:$(toUpper(row.relationship)) {
         source: row.source,
-        confidence: toInteger(row.confidence),
         env: $env
     }]->(b)
     ON CREATE SET r.created_at = timestamp()
-    FOREACH (_ IN CASE WHEN row.note IS NOT NULL AND NOT isEmpty(trim(row.note)) THEN [1] ELSE [] END |
-        SET r.note = trim(row.note)
-    )
+    SET r.confidence = toInteger(row.confidence),
+        r.note = CASE
+            WHEN row.note IS NOT NULL AND NOT isEmpty(trim(row.note))
+            THEN trim(row.note)
+            ELSE null
+        END
 } IN TRANSACTIONS OF 1000 ROWS
 ```
 
