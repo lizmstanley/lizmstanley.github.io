@@ -1,7 +1,7 @@
 ---
 title: "Making 95 years of The Loon searchable"
 pubDate: 2026-12-08
-description: Building hybrid search and a knowledge graph over the Minnesota Ornithologists' Union journal, from noisy 1930s scans to a species index that grades itself against the human one.
+description: Building hybrid search and a knowledge graph over the Minnesota Ornithologists' Union journal, from noisy 1930s scans to cited answers from any AI assistant, all graded against the human species index.
 draft: false
 ---
 
@@ -15,7 +15,9 @@ I'm a life member of the MOU, and this year I started serving as an alternate on
 
 So I'm building [loon-graphrag](https://github.com/lizmstanley/loon-graphrag): full text search over the whole archive, with every result cited to volume and page, plus a knowledge graph of species, names, counties, and articles.
 
-In case anyone wonders where the data comes from: all of it is public on the [MOU website](https://moumn.org/loon/). That includes the journal PDFs and the species index.
+The journal PDFs, the species index, the MOU's newsletter, and the Records Committee's state checklist are all public on the [MOU website](https://moumn.org/loon/).
+
+UPDATE 12/9/2026: every public year of the journal is now in, 1929 to 2024, along with the newsletter. Search is scored against the index too, and you can ask questions and get cited answers, from the command line or from an AI assistant. The new sections start at [The whole archive](#the-whole-archive).
 
 ## How the existing index works
 
@@ -183,9 +185,69 @@ ORDER BY p.page_id
 
 Right now that returns 627 pages, all under "Canada Jay", because the species index uses current names. The pages that say "Gray Jay" show up under that name once the tags from the extracted text go into the graph, which is next.
 
+## The whole archive
+
+Everything above was five sample issues, then 17 years. Then I ran all of it: 373 PDFs, 16,800 PDF pages, and 76,476 chunks. Extraction took 11 hours on the CPU, with three processes each working through a third of the pages. Indexing took another hour and a half. Every PDF extracted, though a few came out with gaps. In some issues a fifth to two fifths of the pages have no chunks, and I haven't checked yet whether those are photo pages or text that Docling missed.
+
+With the whole archive in, the tagger was retuned on all 19 tuning years (still the years ending in 4 or 7). Scored against the species index on 11,739 held-out pages:
+
+| | Pages | Precision | Recall | F1 |
+|---|---:|---:|---:|---:|
+| Held-out years | 11,739 | 0.850 | 0.898 | 0.874 |
+| *The Flicker* (1929 to 1963) | 2,343 | 0.483 | 0.638 | 0.550 |
+| *The Loon* (1964 to 2024) | 9,396 | 0.916 | 0.934 | 0.925 |
+
+From the 1970s on, F1 is 0.90 or better every decade. *The Flicker* is the weak spot, worst in the 1940s and 1950s, and I haven't sorted out yet how much of that is page alignment, tagging mistakes, or gaps in the index.
+
+Subject detection ran over 7,573 articles and notes. Held-out F1 is 0.760, or 0.843 without the Records Committee reports, which are still the same definition problem as before. Run from scratch it would cost $3.93, about a cent per issue.
+
+## Scoring search itself
+
+Tagging and subjects had scores. Search didn't, and that's the part people actually use. So I built 929 questions out of the species index, sampled across decades: a species and a year ("Canada Jay 1975"), an old name, a seasonal report, a species and a season, and an article headline. For each one, the index says which pages should come back.
+
+The first run was rough. On held-out years, only 19.5% of questions had a right page anywhere in the top 10. Article headlines did fine. Almost everything else failed, and the cause turned out to be the years. Search treated "1990" as just another word, so fuzzy matching happily found 1980, 1991, and page numbers one digit off. A species named in 1990 was competing with every page in the archive that mentions that species.
+
+Now a year or a season in the question is read as a date, and it filters the search to those volumes. A bare year searches that year's volume and the next, since a year's fall and winter seasonal reports are printed the following year, and boosts the first one.
+
+| Held-out questions | Before | After |
+|---|---:|---:|
+| Right page in the top 10 | 0.195 | 0.802 |
+| Right page first | 0.087 | 0.397 |
+
+Held-out years gained as much as the tuning years, so the one tuned value didn't just fit the tuning years. *The Loon*'s species-and-year questions find a right page in the top 10 96% of the time. *The Flicker*'s are at about a third.
+
+## More to search
+
+**The newsletter.** *Minnesota Birding* has 67 public issues, March 2013 to November 2024. They're in the same index as the journal, with a field saying which publication each passage came from, and they cite by month and page: *Minnesota Birding*, November 2022, p. 4. Some 2014 to 2016 issues have stretches where the font encoding shifts every letter, so "the" reads "WKH". That's in the PDFs' text layer, and those stretches just don't match a search.
+
+**Seasonal report accounts.** The seasonal reports are where most of the species content is, and the index skips them. A report runs 20 pages or so, and a question like "Lesser Black-backed Gull fall 1984" doesn't want 20 pages. It wants the one account. So each species account in the seasonal reports from 1964 on is now its own passage: 59,531 of them, cited to the report they're in. Observer names and initials are taken out, 236,215 initials in all. In the graph, each account links to its report, its species, the counties it names, and any journal article it cites.
+
+With accounts ranked too, species-and-season questions on *The Loon* find a right page in the top 10 95% of the time, up from 84%. Article questions lose a little ground, since accounts crowd some article pages out of the top 10.
+
+**The state checklist.** The MOU Records Committee's checklist of Minnesota birds lists 452 species, each Regular, Casual, Accidental, Extirpated, or Extinct. Each species in the graph now carries its status. It's also a sanity check: the tag scores list tagged species that aren't on the state list at all (usually an OCR slip), and the subject scores flag a "first state record" claim on a bird the checklist calls Regular.
+
+## Asking questions
+
+`loon-ask` takes a question in plain words, runs it through the same search, and has a language model answer from only those passages. Every claim has to cite the passages it came from, and code checks that each one does before the answer comes back.
+
+```text
+$ uv run loon-ask "When was the first Lesser Black-backed Gull in Minnesota?"
+Minnesota's first Lesser Black-backed Gull was seen by many observers at Park Point, Duluth on October 19 (in 1985). [1]
+
+[1] *The Loon* Vol. 57, No. 2 (1985), p. 87
+```
+
+Close, but no. The passage is from the fall 1984 seasonal report, printed in 1985, and it never gives the year. The model took 1985 from the citation. The bird was there in October 1984. This is exactly why every claim carries its volume and page: you can open the page and check.
+
+The answers are scored too, on 42 questions built from held-out article headlines. An answer counts as correct only when it cites the article the question came from. 37 of 42 do. A second model call checks each claim against the passages it cites, and 9 of 130 claims weren't supported by them. A full scoring run costs about 5 cents.
+
+Not everyone has Claude, so the model is a choice. `loon-model-setup` asks for a provider, a model, and a key: Claude, OpenAI, Gemini, any other service that takes OpenAI-style requests, or a model running on your own computer through Ollama or LM Studio. A local model needs no key and sends nothing off your computer. Note that small models (under about 7B parameters) often can't follow the reply format, so start bigger than that.
+
+There's also an MCP server (Model Context Protocol, the standard way to give an AI assistant tools). Any assistant that supports MCP can search the journal and newsletter, pull up a whole page, look up every name a bird has had, and list the articles the species index has for it. The assistant's own model writes the answer, so the server itself needs no model or key. It runs on your machine against your local copy.
+
 ## Running it yourself
 
-The repository has no PDFs in it. The journal is the MOU's, and I don't want to republish it. Instead there's a fetch command that downloads the public year PDFs from moumn.org into a local cache: a range of years by default, or the whole archive with an explicit flag. It makes one request at a time with a delay between them, caches everything, and skips the most recent two years, which are for members only.
+The repository has no PDFs in it. The journal is the MOU's, and I don't want to republish it. Instead there's a fetch command that downloads the public PDFs from moumn.org into a local cache: a range of years by default, the whole archive with an explicit flag, or the newsletter with `--publication newsletter`. It makes one request at a time with a delay between them, caches everything, and skips the most recent issues, which are for members only.
 
 The full archive is around 11 GB, and the MOU site runs on shared hosting. So please only fetch the years you need.
 
@@ -198,12 +260,16 @@ uv run loon-extract data/pdfs    # PDFs to cited chunks
 docker compose up -d             # OpenSearch, Dashboards, and Neo4j, local only
 uv run loon-index                # embed and index the chunks
 uv run loon-search "Gray Jay" --years 1960-1969
+uv run loon-model-setup          # pick a model, once
+uv run loon-ask "Where did Gray Jays nest in the 1960s?"
 ```
+
+The README has the setup for each MCP client.
 
 ## Where it stands
 
-Working now: fetching from moumn.org, extraction with page citations for both single issues and whole years, the OpenSearch index with historical-name synonyms, hybrid search, species tagging, and subject detection, each scored against the human index on 17 years of the journal. The graph is loaded from the species index.
+Working now: every public year of the journal, 1929 to 2024, and the newsletter, 2013 to 2024, extracted with page citations and indexed. Hybrid search that reads years and seasons as dates, the seasonal report accounts, species tagging, subject detection, and cited answers, each scored against the human index. The graph is loaded from the species index, the state checklist, and the seasonal report accounts. Answers come from whichever model you pick, and any MCP-capable assistant can use the archive directly.
 
-In progress: running every public year of the journal through the whole pipeline, with the tagging retuned on all the tuning years, and scoring search itself against the index (does the right page come back first, or at least in the top ten).
+Still ahead: putting the tags and subjects from the page text into the graph, treating Records Committee reports as the lists they are, and closing the gap on *The Flicker*.
 
-Still ahead: putting the tags and subjects from the text into the graph, treating Records Committee reports as the lists they are, and the MCP server, so the search and the graph can be queried from an AI assistant directly, with citations attached.
+There's also a [slide deck](https://lizstanley.com/loon-graphrag/deck/) that walks through the project.
