@@ -249,26 +249,30 @@ There's also an MCP server (Model Context Protocol, the standard way to give an 
 
 The repository has no PDFs in it. The journal is the MOU's, and I don't want to republish it. Instead there's a fetch command that downloads the public PDFs from moumn.org into a local cache: a range of years by default, the whole archive with an explicit flag, or the newsletter with `--publication newsletter`. It makes one request at a time with a delay between them, caches everything, and skips the most recent issues, which are for members only.
 
-The full archive is around 11 GB, and the MOU site runs on shared hosting. So please only fetch the years you need.
+The whole archive is about 1.2 GB, and the MOU site runs on shared hosting. So please only fetch the years you need.
 
-You'll need Python with [uv](https://docs.astral.sh/uv/) and Docker. Then:
+UPDATE 12/10/2026: getting it running used to take about a dozen commands. Now it's one. You'll need [uv](https://docs.astral.sh/uv/) and Docker, and uv installs the right Python for you. Then:
 
 ```sh
-uv sync --extra extract --extra embed
-uv run loon-fetch 1960-1969      # download a decade, politely
-uv run loon-extract data/pdfs    # PDFs to cited chunks
-docker compose up -d             # OpenSearch, Dashboards, and Neo4j, local only
-uv run loon-index                # embed and index the chunks
-uv run loon-search "Gray Jay" --years 1960-1969
-uv run loon-model-setup          # pick a model, once
-uv run loon-ask "Where did Gray Jays nest in the 1960s?"
+git clone https://github.com/lizmstanley/loon-graphrag.git
+cd loon-graphrag
+uv run --all-extras loon-setup
 ```
 
-The README has the setup for each MCP client.
+Setup starts OpenSearch and Neo4j in Docker, downloads the reference data, the bird names, and the last ten public years of the journal and newsletter, then extracts the text, indexes it with the seasonal report accounts, and loads the graph. Before it starts, it tells you what it has to download and about how long it'll take. The default ten years are about 280 MB and around 6 hours on a CPU, nearly all of it extracting text from the PDFs, so leave it running. `--years 1960-1969` picks other years, and `--all` takes every public year (about a day and a half). Ctrl-C is fine: running it again picks up where it stopped. Near the end it offers to set up a model for `loon-ask`, and last it prints the MCP config for Claude Code, Claude Desktop, or Cursor with your folder filled in.
+
+After that:
+
+```sh
+uv run loon-search "Canada Jay" --years 2015-2024
+uv run loon-ask "Where were Canada Jays reported in 2020?"
+```
+
+The README covers each step on its own, and the setup for other MCP clients.
 
 ## Where it stands
 
-Working now: every public year of the journal, 1929 to 2024, and the newsletter, 2013 to 2024, extracted with page citations and indexed. Hybrid search that reads years and seasons as dates, the seasonal report accounts, species tagging, subject detection, and cited answers, each scored against the human index. The graph is loaded from the species index, the state checklist, and the seasonal report accounts. Answers come from whichever model you pick, and any MCP-capable assistant can use the archive directly.
+Working now: every public year of the journal, 1929 to 2024, and the newsletter, 2013 to 2024, extracted with page citations and indexed. Hybrid search that reads years and seasons as dates, the seasonal report accounts, species tagging, subject detection, and cited answers, each scored against the human index. The graph is loaded from the species index, the state checklist, and the seasonal report accounts. Answers come from whichever model you pick, and any MCP-capable assistant can use the archive directly. Setting it all up locally is one command.
 
 Still ahead: putting the tags and subjects from the page text into the graph, treating Records Committee reports as the lists they are, and closing the gap on *The Flicker*.
 
