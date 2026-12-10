@@ -249,7 +249,7 @@ There's also an MCP server (Model Context Protocol, the standard way to give an 
 
 The repository has no PDFs in it. The journal is the MOU's, and I don't want to republish it. Instead there's a fetch command that downloads the public PDFs from moumn.org into a local cache: a range of years by default, the whole archive with an explicit flag, or the newsletter with `--publication newsletter`. It makes one request at a time with a delay between them, caches everything, and skips the most recent issues, which are for members only.
 
-The whole archive is about 1.2 GB, and the MOU site runs on shared hosting. So please only fetch the years you need.
+The whole journal is about 1.2 GB of PDFs and the newsletter another 0.2 GB, and the MOU site runs on shared hosting. So please only fetch the years you need.
 
 UPDATE 12/10/2026: getting it running used to take about a dozen commands. Now it's one. You'll need [uv](https://docs.astral.sh/uv/) and Docker, and uv installs the right Python for you. Then:
 
@@ -259,7 +259,7 @@ cd loon-graphrag
 uv run --all-extras loon-setup
 ```
 
-Setup starts OpenSearch and Neo4j in Docker, downloads the reference data, the bird names, and the last ten public years of the journal and newsletter, then extracts the text, indexes it with the seasonal report accounts, and loads the graph. Before it starts, it tells you what it has to download and about how long it'll take. The default ten years are about 280 MB and around 6 hours on a CPU, nearly all of it extracting text from the PDFs, so leave it running. `--years 1960-1969` picks other years, and `--all` takes every public year (about a day and a half). Ctrl-C is fine: running it again picks up where it stopped. Near the end it offers to set up a model for `loon-ask`, and last it prints the MCP config for Claude Code, Claude Desktop, or Cursor with your folder filled in.
+Setup starts OpenSearch and Neo4j in Docker, downloads the reference data, the bird names, and the last ten public years of the journal and newsletter, then extracts the text, indexes it with the seasonal report accounts, and loads the graph. Before it starts, it tells you what it has to download and about how long it'll take. The default ten years are about 300 MB and around 6 hours on a CPU, nearly all of it extracting text from the PDFs, so leave it running. `--years 1960-1969` picks other years, and `--all` takes every public year (about 1.4 GB, and a day and a half). Ctrl-C is fine: running it again picks up where it stopped. Near the end it offers to set up a model for `loon-ask`, and last it prints the MCP config for Claude Code, Claude Desktop, or Cursor with your folder filled in.
 
 After that:
 
