@@ -15,7 +15,7 @@ I'm a life member of the MOU, and this year I started serving as an alternate on
 
 So I'm building [loon-graphrag](https://github.com/lizmstanley/loon-graphrag): full text search over the whole archive, with every result cited to volume and page, plus a knowledge graph of species, names, counties, and articles.
 
-The journal PDFs, the species index, the MOU's newsletter, and the Records Committee's state checklist are all public on the [MOU website](https://moumn.org/loon/).
+The journal PDFs, the species index, the seasonal reports (in the [Seasonal Report Archive](https://moumn.org/loon/reports/index_99.php)), the MOU's newsletter, and the Records Committee's state checklist are all public on the [MOU website](https://moumn.org/loon/).
 
 UPDATE 12/9/2026: every public year of the journal is now in, 1929 to 2024, along with the newsletter. Search is scored against the index too, and you can ask questions and get cited answers, from the command line or from an AI assistant. The new sections start at [The whole archive](#the-whole-archive).
 
@@ -220,7 +220,7 @@ Held-out years gained as much as the tuning years, so the one tuned value didn't
 
 **The newsletter.** *Minnesota Birding* has 67 public issues, March 2013 to November 2024. They're in the same index as the journal, with a field saying which publication each passage came from, and they cite by month and page: *Minnesota Birding*, November 2022, p. 4. Some 2014 to 2016 issues have stretches where the font encoding shifts every letter, so "the" reads "WKH". That's in the PDFs' text layer, and those stretches just don't match a search.
 
-**Seasonal report accounts.** The seasonal reports are where most of the species content is, and the index skips them. A report runs 20 pages or so, and a question like "Lesser Black-backed Gull fall 1984" doesn't want 20 pages. It wants the one account. So each species account in the seasonal reports from 1964 on is now its own passage: 59,531 of them, cited to the report they're in. Observer names and initials are taken out, 236,215 initials in all. In the graph, each account links to its report, its species, the counties it names, and any journal article it cites.
+**Seasonal report accounts.** The seasonal reports are where most of the species content is, and the index skips them. A report runs 20 pages or so, and a question like "Lesser Black-backed Gull fall 1984" doesn't want 20 pages. It wants the one account. The MOU's [Seasonal Report Archive](https://moumn.org/loon/reports/index_99.php) already lists the reports one species account at a time, so each account from 1964 on is now its own passage: 59,531 of them, cited to the report they're in. Observer names and initials are taken out, 236,215 initials in all. In the graph, each account links to its report, its species, the counties it names, and any journal article it cites.
 
 With accounts ranked too, species-and-season questions on *The Loon* find a right page in the top 10 95% of the time, up from 84%. Article questions lose a little ground, since accounts crowd some article pages out of the top 10.
 
