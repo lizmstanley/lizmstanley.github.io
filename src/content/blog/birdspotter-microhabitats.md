@@ -67,10 +67,18 @@ Click any single area on the maps page (such as [Area 5](https://www.bloomington
 
 One catch showed up right away on the urban areas: 30-meter satellite data can't see backyard bird feeders. So for heavily residential areas (based on NLCD developed-land share), the scouting guide adds a reminder to slowly drive or walk quiet neighborhood streets checking feeders, berry-bearing crabapples, and yard evergreens. Except Area 19, which also came back heavily developed because it's MSP Airport, where nobody is cruising past backyard feeders.
 
+## Adapting it to other regions with an agent skill
+
+The national datasets (NLCD, USGS 3DEP, OpenStreetMap, and Open-Meteo) already work anywhere in the lower 48, so `build --circle` gets you a decent starting map right away. The part that actually makes a map shine is local: state spring inventories, Wildlife Management Areas, county park boundaries, thermal outflows, special-access rules, and biome-specific habitats that differ from state to state. Every state puts those in a different portal and format.
+
+Rather than hardcoding adapters for 50 states, I bundled a cross-tool agent skill at `.agents/skills/adapt-region/SKILL.md` (with root `AGENTS.md` and `CLAUDE.md` wired so Claude Code, Codex, Gemini CLI, Cursor, and GitHub Copilot all pick it up). Point your AI assistant at it with a CBC circle code or a local birding patch and it walks through finding authoritative open-licensed state and county GIS feeds, writing local special-access zones, configuring an optional Audubon CBC download, and checking the built outputs.
+
+Mechanical checks live in a small standard-library Python script (`check_inputs.py`) instead of asking the model to inspect raw files. One practical detail there: Audubon's full `Circle_Species_Report.csv` is over 1.2 GB, while `Effort_Summary_Report.csv` is around 24 MB and still has every circle code and count year. Checking the header of the species file and scanning the effort summary validates a 6,000-circle download in under a second, and the same script checks every generated counter KML afterward to verify zero private-land spots leaked into public files.
+
 ## Limits and what's next
 
 This is still a first pass, and the input data has real limits. OpenStreetMap tags are uneven from park to park, 30-meter land cover misses narrow hedgerows and single yard spruces, and circles run without a local Audubon download get a rougher baseline species list.
 
-Count day is December 19, so we'll see how useful these spots actually turn out to be in the field and tune the rules from there. The code is on [GitHub](https://github.com/lizmstanley/birdspotter-microhabitats) if you want to try it on your own CBC circle or a local birding patch, along with a bundled `adapt-region` agent skill to help find local GIS feeds, set up access rules, and validate an Audubon CBC download.
+Count day is December 19, so we'll see how useful these spots actually turn out to be in the field and tune the rules from there. The code is on [GitHub](https://github.com/lizmstanley/birdspotter-microhabitats) if you want to try it on your own CBC circle or a local birding patch.
 
 CBC data assets are provided by the National Audubon Society and through the generous efforts of Birds Canada and countless volunteers across the Western Hemisphere. See [audubon.org](https://www.audubon.org) and [christmasbirdcount.org](https://www.christmasbirdcount.org).
