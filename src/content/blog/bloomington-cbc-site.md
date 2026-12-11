@@ -12,9 +12,13 @@ The site started on Google Sites. It was simple to get something up, but it was 
 
 ## The areas, drawn by hand
 
-Our circle is divided into 24 areas. Several years ago I drew every one of them by hand in Google My Maps, tracing from the old paper and PDF maps that had been handed down to me.
+Our circle is divided into 24 areas. When I took over as compiler in 2020, all I was given was an email list and a separate PDF for each area. There was no map of the whole circle, just the individual areas. This is area 17:
 
-They now live in my circle manager app, which exports the map as KML. A small script on the site turns that KML into the area outlines, and the Maps page draws them with MapLibre on an [OpenFreeMap](https://openfreemap.org) street map. Click an area and its details show beside the map, and a link like `#area-7` opens it directly. Each area, plus the whole circle, also gets a one-page PDF for anyone who wants a printed map.
+![The 2017 PDF map of area 17: a printed street map with the boundary drawn in blue marker, labeled Area #17, with 494 on the north, Cedar Ave. (77) on the east, the Minnesota River on the south, and Portland Ave. on the west written by hand.](/blog/bloomington-cbc-site/area-17-2017.webp)
+
+Several years ago I drew every one of the areas by hand in Google My Maps, tracing from those PDFs. Then I wrote Python scripts that pulled eBird hotspots and sightings for each area, and ran them by hand to make the area maps.
+
+The areas now live in my circle manager app, which exports the map as KML. A small script on the site turns that KML into the area outlines, and the Maps page draws them with MapLibre on an [OpenFreeMap](https://openfreemap.org) street map. Click an area and its details show beside the map, and a link like `#area-7` opens it directly. Each area, plus the whole circle, also gets a one-page PDF for anyone who wants a printed map.
 
 ## How many counters does each area need?
 
