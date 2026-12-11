@@ -4,7 +4,7 @@ pubDate: 2026-12-09
 description: I built a forecast tool for Christmas Bird Count circles from Audubon's count history and the weather, and ran it on my own count. Cold drives gulls away, one circle is too few counts to measure the weather, and 187 circles turned out to be enough.
 ---
 
-Every December, somebody asks me what we're going to get on the count. I usually say something about open water and whatever's been reported lately. This year I wanted a better answer, so I built one: [CBC Forecast](https://github.com/lizmstanley/cbc-forecast), a tool that can be run for any count circle. I ran it against my own circle, Bloomington, MN, to produce the [forecast page](https://bloomingtoncbc.org/cbc-forecast/) on our website. That page updates every morning for the two weeks before count day, through count day itself (December 19). The results below are Bloomington's.
+Every December, somebody asks me what we're going to get on the count. I usually say something about open water and whatever's been reported lately. This year I wanted a better answer, so I built one: [CBC Forecast](https://github.com/lizmstanley/cbc-forecast), a tool that can be run for any count circle. I ran it for my own circle, Bloomington, MN, to produce the [forecast page](https://bloomingtoncbc.org/cbc-forecast/) on our website. That page updates every morning for the two weeks before count day, through count day itself (December 19). The results below are Bloomington's.
 
 The forecast answers three questions. Which species will we likely find? How many of each? And what's the species total? Underneath that is the question I actually wanted answered: how much does the weather matter?
 
@@ -49,7 +49,7 @@ To keep the scores fair, when a Bloomington year is held out, that year is left 
 
 Not a huge gain, but it's the first version where the weather helps on both instead of hurting. The live forecast has to feed it forecast weather in place of what counters wrote down, and scored that way it still beats the version without weather (0.147 and 0.739). For water ice, the forecast reads an average year for now. It's [learning count-day ice from the weather before the count](https://github.com/lizmstanley/cbc-forecast/issues/106), across every circle.
 
-Would more circles help even more? I tried adding Michigan (264 circles, 9,156 counts), then Michigan plus the Illinois circles north of 40.7° N (297 circles, 10,309 counts), then Michigan plus all of Illinois (333 circles, 11,446 counts). Each one scored slightly better than the three states, the best 0.736 against 0.739 for numbers when fed forecast weather. But year to year the difference swung both ways, and the rule I set before the runs needed the whole range to stay below zero. So the forecast stays with Minnesota, Wisconsin, and Iowa. More circles did make more effects clear, though: with Michigan and northern Illinois, 131 went to 207 for chances and 267 to 335 for numbers.
+Would more circles help even more? I tried adding Michigan (264 circles, 9,156 counts), then Michigan plus the Illinois circles north of 40.7° N (297 circles, 10,309 counts), then Michigan plus all of Illinois (333 circles, 11,446 counts). Each one scored slightly better than the three states. The best scored 0.736 for numbers when fed forecast weather, compared with 0.739 for the three states. But year to year the difference swung both ways, and the rule I set before the runs needed the whole range to stay below zero. So the forecast stays with Minnesota, Wisconsin, and Iowa. More circles did make more effects clear, though: with Michigan and northern Illinois, 131 went to 207 for chances and 267 to 335 for numbers.
 
 ## What 187 circles show
 
@@ -71,7 +71,7 @@ Every effect here is clear in the 187-circle fit: adjusted for testing over a th
 
 ## What I found
 
-**Cold sends the gulls away.** The median gull total is 405 on the mildest third of counts, 21 on the middle third, and 6 on the coldest. When the water freezes up, water birds either crowd onto the last open water or leave. For gulls, the answer is leave. Canada Geese mostly leave too. Mallards and Common Mergansers stay put on the open river.
+**Cold sends the gulls away.** Bloomington's gull totals rose sharply from 1992 to 2012 (a median of 712 a count, compared with 2 before 1992) and fell after (24 from 2013). A plain split of mild counts and cold counts mixes the decades in. Instead I compared each count's gull total with its own average over the 10 counts before it. I sorted the counts by how cold the two weeks before were (freezing degree-days: how far each day's mean fell below 32 °F, added up). On the mildest third, the median count's gull total was 0.83 times its recent average, 0.71 on the middle third, and 0.04 on the coldest. So mild and middle counts find a bit fewer gulls than usual, and cold counts find almost none compared with recent years. When the water freezes up, water birds either crowd onto the last open water or leave. For gulls, the answer is leave. Canada Geese mostly leave too. Mallards and Common Mergansers stay put on the open river.
 
 **Eagles didn't do what I expected.** In my experience, more Bald Eagles turn up on our rivers when everything else around has frozen. So I tested it: the share of lakes frozen across central and northern Minnesota, and ice on the rivers upstream. After allowing for the long-term rise in eagles (from single digits to around 200) and turnout, there's no effect, and it leans slightly the other way. Across 187 circles, though, eagles do respond to count-day weather: rain, fog, falling snow, and deep snow each go with fewer Bald Eagles found, and wind with more. Common Goldeneyes do lean toward more after a wider freeze-up (6 on the mildest third of counts, 50 on the coldest), but not enough to rule out chance.
 
@@ -83,7 +83,7 @@ Every effect here is clear in the 187-circle fit: adjusted for testing over a th
 
 **Eastern Bluebird.** First found at Bloomington in 1991, then one to three at a time, scattered through 2007. Since 2008 it's been found on 12 of 18 counts, peaking at 21 in 2023. Across the region, a warmer high goes with more found, and so do more car hours. Its two highest Bloomington counts came in mild years.
 
-**The species total.** A plain average of the last 10 counts used to predict the total about as well as the forecast did. With the regional fit, the forecast now beats it: off by 5.8 species on average over 50 held-out counts, against 6.6 for the average. The page still shows both.
+**The species total.** A plain average of the last 10 counts used to predict the total about as well as the forecast did. With the regional fit, the forecast now beats it: off by 5.8 species on average over 50 held-out counts, compared with 6.6 for the average. The page still shows both.
 
 ## Turnout matters
 
