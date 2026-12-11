@@ -18,6 +18,8 @@ Our circle is divided into 24 areas. When I took over as compiler in 2020, all I
 
 Several years ago I drew every one of the areas by hand in Google My Maps, tracing from those PDFs. Then I wrote Python scripts that pulled eBird hotspots and sightings for each area, and ran them by hand to make the area maps.
 
+Now a small Cloudflare Worker fetches eBird sightings and hotspots and caches them, so the maps stay current without my running anything, and my eBird API key stays out of the browser.
+
 The areas now live in my circle manager app, which exports the map as KML. A small script on the site turns that KML into the area outlines, and the Maps page draws them with MapLibre on an [OpenFreeMap](https://openfreemap.org) street map. Click an area and its details show beside the map, and a link like `#area-7` opens it directly. Each area, plus the whole circle, also gets a one-page PDF for anyone who wants a printed map.
 
 ## How many counters does each area need?
