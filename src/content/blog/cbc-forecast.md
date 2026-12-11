@@ -107,7 +107,7 @@ Forecasts this far out are rough, and the page says so. It switches to the Natio
 
 ## What's next
 
-After December 19, I'll see how it did. The code is on [GitHub](https://github.com/lizmstanley/cbc-forecast). A compiler with an Audubon data download can set up their own circle and run the forecast with one command.
+After December 19, I'll see how it did. The code is on [GitHub](https://github.com/lizmstanley/cbc-forecast). A compiler with an Audubon data download can set up their own circle and run the forecast with one command, or point a coding assistant at the repo's `adapt-circle` agent skill (`.agents/skills/adapt-circle/SKILL.md`) to validate the download, tune local river/lake/supplement settings, fill in regional species groups, and pick neighboring regions for the pooled fit.
 
 Black Dog power plant sits inside our circle on the Minnesota River, and its warm water keeps the river open. That might be the open water the eagle test couldn't see. Next up are public records on that, on wastewater plants and lake aerators, on bird disease outbreaks (West Nile virus, bird flu), and on landfills for the gulls.
 
