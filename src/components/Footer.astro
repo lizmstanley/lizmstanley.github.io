@@ -1,6 +1,6 @@
 ---
 import CircleMark from './CircleMark.astro';
-import { GITHUB_URL } from '../consts';
+import { GITHUB_URL, LINKEDIN_URL } from '../consts';
 
 const year = new Date().getFullYear();
 ---
@@ -10,8 +10,10 @@ const year = new Date().getFullYear();
 		<span class="mark"><CircleMark size={22} /></span>
 		<span>&copy; {year} Liz Stanley</span>
 		<span class="links">
-			<a href="/rss.xml">RSS</a>
+			<a href="/resume">Resume</a>
 			<a href={GITHUB_URL}>GitHub</a>
+			<a href={LINKEDIN_URL}>LinkedIn</a>
+			<a href="/rss.xml">RSS</a>
 		</span>
 	</div>
 </footer>
@@ -24,6 +26,7 @@ const year = new Date().getFullYear();
 	}
 	.inner {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
 		gap: 0.75rem;
 		max-width: var(--page);
