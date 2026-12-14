@@ -72,9 +72,9 @@ The choices there:
 
 One thing I still haven't confirmed is that the area numbers in counters' area links match the `area` values in the file. I'll find out on count day (or before, if someone tells me their Habitats tab is empty).
 
-## What I'd say from a staff engineer's chair
+## Same standards as work
 
-Most of this comes down to a few habits that I'd apply on any team project:
+None of this is special to a side project. These are the same engineering standards I use on any work project:
 
 - Prove the platform before you build on it. The test page settled whether a web app could do the job at all.
 - Make the platform split explicit. There's one shared core for both apps, and the iPhone-specific code is narrow and named for what it detects (for example, "does this tab have storage apart from the installed app"), instead of scattered browser checks.
