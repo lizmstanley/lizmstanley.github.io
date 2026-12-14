@@ -66,7 +66,7 @@ The choices there:
 
 - **The file is a contract.** It carries a `schemaVersion`, and CBC Scout accepts only version 1, only the MNBL circle code, and only a file where every spot passes its checks. One bad spot fails the whole file, and CBC Scout keeps its last good copy. I considered dropping just the bad spot, but a partial file could drop a spot's access note, and that's the one field I can't afford to lose.
 - **Private land gets filtered twice.** The site never publishes private-land spots. CBC Scout drops them anyway if one shows up. Two independent checks are cheap.
-- **It works with no signal.** The last good copy lives in the browser's Cache Storage, and a refresh only downloads the file again if it changed. Plenty of our areas have spotty coverage.
+- **It works with no signal.** The last good copy lives in the browser's Cache Storage, and a refresh only downloads the file again if it changed. Cell coverage is good across the Twin Cities metro, but CBC Scout works on any circle, and a counter somewhere more rural could easily lose signal.
 - **No shared package.** I considered a reader package shared between the site and CBC Scout, or copying the file into CBC Scout's build. A versioned file with tests on both ends is less to maintain for two consumers.
 - **The weather stays current.** Each spot's target birds and weather notes depend on the count-day forecast. The site's daily forecast job now re-scores the microhabitat file with each new forecast, and its tests fail if the file's forecast doesn't match the forecast data. The phone picks up the new file the next time it opens.
 
