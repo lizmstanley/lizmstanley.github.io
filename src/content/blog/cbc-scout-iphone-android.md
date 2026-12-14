@@ -83,4 +83,4 @@ None of this is special to a side project. These are the same engineering standa
 - Say the tradeoff out loud, especially for privacy. The area cookie was a reasonable choice, and documenting it was part of the choice.
 - Decline the expensive option when another tool already covers it. Screen-off recording is a real gap, and eBird already fills it.
 
-Count day is Saturday. We'll see how many iPhones show up with an empty app.
+Count day is Saturday, and that will be the first real test.
