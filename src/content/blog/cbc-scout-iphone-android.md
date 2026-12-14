@@ -46,6 +46,16 @@ For that I borrowed a real one. Someone I know has an iPhone, so I stepped throu
 
 Since I can't pick up that phone whenever I want, every pull request for these fixes ends with a "Not verified" list: the exact thing that only a real iPhone can settle, and how to settle it. That list becomes the checklist for the next time I have the phone in hand. I'd rather have it in writing than a pull request that claims it works.
 
+## A simpler eBird key signup
+
+The live eBird sightings and hotspots need a free eBird API key, and getting one was the first place a new user could get stuck. They had to find a small link, request a key from eBird, and paste it into a hidden field. If they got it wrong, they didn't find out until later, when the Sightings or Hotspots list showed an error.
+
+Now the key screen is two numbered steps. The first is a big **Get your free eBird key** button that opens eBird's key page. The second is a **Paste key** button that reads the clipboard, fills in the field, and saves in one tap. The field is plain text, so you can see what you pasted, and saving checks the key with eBird first. A key eBird turns down keeps you on the form with a message. A key that can't be checked yet (with no signal, for example) is saved, and the app says it hasn't been checked.
+
+The check itself took some picking. It had to be a small eBird request that answers "forbidden" for a bad key, needs no location, and can't be answered from the app's saved copy of eBird data. A request for Delaware's county list (three rows) fit all of that. Some smaller requests answer just fine with no key at all, which doesn't help.
+
+The same form is shared by Birdspotter, CBC Scout, and CBC Circle Manager, so compilers get the same setup as counters, and there's one key form to maintain instead of two.
+
 ## Getting the habitat spots into each area
 
 My [microhabitats post](/blog/birdspotter-microhabitats/) covers how the springs, wooded bluffs, conifer roosts, and wetlands come out of public GIS data, and how they got onto bloomingtoncbc.org and CBC Circle Manager. Counters needed them on the phone too, filtered to their own area.
