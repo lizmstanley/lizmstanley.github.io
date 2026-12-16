@@ -18,6 +18,14 @@ const facts = [
 	{ value: '24', label: 'count areas in the circle' },
 	{ value: '2008', label: 'first year of my native plant wildlife garden' },
 ] as const;
+
+const links = [
+	{ label: 'Resume', href: '/resume' },
+	{ label: 'GitHub', href: GITHUB_URL },
+	{ label: 'eBird profile', href: 'https://ebird.org/profile/MTk5Mzk1' },
+	{ label: 'Feedercam live stream', href: 'https://feedercam.overlookcircle.org' },
+	{ label: 'Online photo galleries', href: 'https://pbase.com/gymell' },
+] as const;
 ---
 
 <!doctype html>
@@ -135,6 +143,18 @@ const facts = [
 							))
 						}
 					</dl>
+					<div class="aside-links">
+						<p class="eyebrow">Links</p>
+						<ul>
+							{
+								links.map((link) => (
+									<li>
+										<a href={link.href}>{link.label}</a>
+									</li>
+								))
+							}
+						</ul>
+					</div>
 				</aside>
 			</div>
 		</main>
@@ -216,6 +236,19 @@ const facts = [
 		margin: 0.3rem 0 0;
 		font-size: 0.9rem;
 		color: var(--ink-soft);
+	}
+	.aside-links {
+		margin-top: 1.75rem;
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--rule);
+	}
+	.aside-links ul {
+		list-style: none;
+		display: grid;
+		gap: 0.6rem;
+		margin: 0;
+		padding: 0;
+		font-size: 0.95rem;
 	}
 	@media (max-width: 820px) {
 		.layout {
