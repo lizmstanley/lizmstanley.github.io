@@ -9,7 +9,9 @@ I've had a webcam pointed at my bird feeders in Bloomington, MN since 2008. It's
 
 ## Why a feedercam
 
-I've run a Davis Vantage Pro2 weather station at home since 2007, so I already had one piece of backyard hardware online. A camera on the feeders seemed like the obvious next step. I'd been watching a few other webcams that inspired it: [Pat's Backyard Bird Cam](http://www.backyardbirdcam.com/), the Coles Pond Weathercam, and the University of South Carolina Roach Camera. Yes, a camera on cockroaches.
+I wanted to watch my feeders while I was at work. Back then I worked in an office, and I did until 2020. Wherever I worked, one monitor was always devoted to the feedercam.
+
+I'd also run a Davis Vantage Pro2 weather station at home since 2007, so I already had one piece of backyard hardware online. I'd been watching a few other webcams that inspired it: [Pat's Backyard Bird Cam](http://www.backyardbirdcam.com/), the Coles Pond Weathercam, and the University of South Carolina Roach Camera. Yes, a camera on cockroaches.
 
 The hard requirement was the cold. Most consumer electronics aren't rated below freezing, and it gets down to -20F or colder here in the winter. So whatever I bought had to live outside all year without a heater.
 
@@ -28,17 +30,7 @@ Later versions of the page added the last 10 images from the previous 5 minutes,
 
 ## The feeder station
 
-I get a lot of questions about the setup, so here it is. I assembled the station myself on a 4x4 cedar post, about 7'6" tall, bolted into a ground spike that goes 3' into the ground. The spike means I can move the whole thing if I have to. The top feeder needs a stepladder, so occasionally you'll see me out there on the ladder.
-
-Starting from the top:
-
-- A Woodlink copper top gazebo feeder mounted directly on the post. It holds 10 lbs of seed and draws cardinals, nuthatches, rose-breasted grosbeaks, blackbirds, and blue jays. There's a bur oak right next to the feeders, and I've tried various domes on top to keep squirrels from jumping down onto it. They're about 90% effective.
-- Suet logs with no-melt peanut butter suet plugs. These are fairly expensive, but I've tried other brands and my woodpeckers turn their beaks up at anything else. I get six woodpecker species, from downy to pileated. I hang the logs vertically or horizontally depending on who's showing up. When starlings or house sparrows move in, they go horizontal so the only access is from below.
-- A shelled peanut feeder for the nuthatches and chickadees (and the woodpeckers, when the suet runs out).
-- A thistle feeder for goldfinches, and pine siskins when they're around.
-- A seed tray about 5 feet off the ground for mourning doves and cardinals.
-
-Below the tray is a squirrel baffle, and below that is 5" sheet metal ducting from the plumbing aisle at Home Depot, all the way to the ground. The multiple feeder station idea came from the feeders on Blue Spruce Road in Sax-Zim Bog. The layout changes with the seasons: more suet in winter, oriole feeders during migration. The yard is also a National Wildlife Federation Certified Wildlife Habitat, with nest boxes, a bird bath, and native plantings. In 2008 I had a camera inside the chickadee nest box too, and those videos went up on YouTube.
+The feeders hang on a 4x4 cedar post, about 7'6" tall, bolted into a round ground spike that goes 3' into the ground. The spike means I can move the whole thing if I have to.
 
 ## Weather on the picture
 
