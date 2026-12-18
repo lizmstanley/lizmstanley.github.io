@@ -2,7 +2,6 @@
 title: "Eighteen years of the Overlook Circle Feedercam"
 pubDate: 2026-12-17
 description: How my backyard bird feeder webcam went from a still image every 30 seconds in 2008 to a 24/7 YouTube live stream with a weather overlay, and what each camera taught me along the way.
-draft: true
 ---
 
 I've had a webcam pointed at my bird feeders in Bloomington, MN since 2008. It's run on three different cameras, two different weather data setups, and more shell scripts than I want to count. Right now it's a 24/7 [live stream on YouTube](https://www.youtube.com/live/e-TtMBt37oA), with live weather from my backyard weather station along the bottom of the picture. This is the story of how it got there.
