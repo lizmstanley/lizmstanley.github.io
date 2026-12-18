@@ -31,6 +31,8 @@ Later versions of the page added the last 10 images from the previous 5 minutes,
 
 The feeders hang on a 4x4 cedar post, about 7'6" tall, bolted into a round ground spike that goes 3' into the ground. The spike means I can move the whole thing if I have to.
 
+The idea for a multiple feeder station came from the feeders on Blue Spruce Road in Sax-Zim Bog. The layout changes with the seasons: more suet in winter, oriole feeders during migration. When it stays below freezing, I put out raw suet too.
+
 ## Weather on the picture
 
 From the start I wanted the current weather on the camera image. Back then the Davis console fed a Davis Envoy, connected to a Windows XP machine running Virtual Weather Station, which uploaded to Weather Underground.
