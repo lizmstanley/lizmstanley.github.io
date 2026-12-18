@@ -71,6 +71,8 @@ The catch was the weather overlay. Axis cameras don't give you a shell, only the
 
 When I see something interesting, I cut a highlight clip and add it to my [feedercam clips playlist](https://youtube.com/playlist?list=PL2JefAD0VkMMp5LlqYJFaRlLAMDfpJGp7).
 
+The playlist has 98 clips so far, with 26 bird species on camera plus a red-eyed vireo you can only hear in the background. That includes six woodpeckers (downy, red-bellied, red-headed, pileated, northern flicker, and yellow-bellied sapsucker), Baltimore and orchard orioles, rose-breasted grosbeaks, bluebirds in the winter, and a sharp-shinned hawk going after a pileated woodpecker. The indigo bunting I was hoping someone would catch in 2008 has seven clips now. There are mammals too: red foxes, a gray squirrel, and flying squirrels, sometimes two at once. And a monarch butterfly flyby. The weather gets its own clips: a sudden snow squall, and pileated woodpeckers at -15F.
+
 ## Minnesota Live
 
 In December 2021 my neighbor told me that the feedercam had been on TV. KSTP's *Minnesota Live* was airing it as one of the live webcams they cut to during the show, and I had no idea. I emailed the show to say I'd be happy to answer any questions (yes, the birds are real.) The producer wrote back that it was one of their favorites, and asked if I'd come on.
